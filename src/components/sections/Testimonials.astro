@@ -1,7 +1,7 @@
 ---
 // ─── Testimonials ───────────────────────────────────────────────────────────
 
-type Variant = 'homepage' | 'sessions' | 'about' | 'lafayette';
+type Variant = 'homepage' | 'sessions' | 'about' | 'lafayette' | 'uc';
 
 interface Props {
   variant?: Variant;
@@ -47,6 +47,18 @@ const all: Record<Variant, Testimonial[]> = {
     }
   ],
   about: [],
+  uc: [
+    {
+      quote: "I generally hate photos of myself but I did actually really like a couple of the ones he took of me! And he did help make it a bit less scary by being so nice!!",
+      name: "Kitty",
+      context: "Artistic exploration",
+    },
+    {
+      quote: "I had such a great time. He provided a comfortable environment and we were able to collaborate on the creative process of the photos. Super happy with how the pictures came out!",
+      name: "Lydia",
+      context: "Personal session",
+    },
+  ],
   lafayette: [
     {
       quote: "I generally hate photos of myself but I did actually really like a couple of the ones he took of me! And he did help make it a bit less scary by being so nice!!",

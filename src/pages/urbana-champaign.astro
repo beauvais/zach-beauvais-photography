@@ -1,21 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
 import { asset, route } from '../lib/paths';
 import { pricing, portraitImages, landscapeImages } from '../content/data';
 
 const faqData = [
   {
-    q: "Where do sessions in Urbana-Champaign typically take place?",
-    a: "It depends on what the portrait needs. The UIUC campus, downtown Champaign, and the surrounding area all have good spots. We figure it out together once I know what you're after."
+    q: "What actually happens in a session? Do I need to prepare anything?",
+    a: "We have a conversation first — about what you're after, what the photos are for, what kind of location might fit. If you have a clear vision, it's worth thinking about outfits ahead of time; some people bring a couple of options. If you don't have a specific look in mind, that's fine too — wear what you'd wear. I'll direct enough to keep things moving without making it feel staged."
+  },
+  {
+    q: "How long until I get my portraits?",
+    a: "Usually within two weeks of the session. I'll send a link to your edited portraits as a private gallery — high-resolution files, yours to download and keep."
+  },
+  {
+    q: "Where do sessions in Urbana-Champaign take place?",
+    a: "Wherever fits the portrait — the UIUC campus, downtown Champaign, Urbana's older residential streets, spots around the Boneyard Creek. We work it out together based on what you're after. If you have somewhere in mind, say so."
   },
   {
     q: "I'm UIUC faculty or staff — which session makes sense for a profile portrait?",
     a: "The Essential session (one hour, five edited portraits) covers most academic profile needs. We'd talk beforehand about what the portrait is for and what register it needs to hit."
-  },
-  {
-    q: "Is parking manageable in Champaign-Urbana?",
-    a: "Street parking and city lots are generally easy in Champaign and Urbana. Campus parking is more restricted, so I'll suggest locations that account for that."
   }
 ];
 
@@ -54,73 +59,38 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
   schema={schema}
 >
 
-  {/* ══ PAGE HEADER ══════════════════════════════════════════════════ */}
-  <section class="page-header">
-    <div class="container">
-      <span class="eyebrow">Portrait photographer</span>
-      <h1>Urbana-Champaign, Illinois.</h1>
-      <p class="lead" style="margin-top: var(--space-4); max-width: 52ch;">
-        Portrait photography for the Urbana-Champaign area — UIUC faculty and students,
-        families, small businesses, and anyone who wants something more considered than
-        the usual Illinois photography fare.
-      </p>
-    </div>
-  </section>
-
-
-  {/* ══ THE APPROACH ══════════════════════════════════════════════════
-      Split: text left, portrait right.
-      [0] woman-closeup — B&W, direct gaze — strong for the professional/academic register.
+  {/* ══ PAGE HEADER ══════════════════════════════════════════════════
+      Split layout on desktop: copy left, HubSpot form right.
+      Stacks to single column on mobile.
   ══════════════════════════════════════════════════════════════════ */}
-  <section class="section bg-strong">
+  <section class="page-header uc-hero">
     <div class="container">
-      <div class="approach-split">
-        <div class="stack">
-          <p>
-            I'm based across both Urbana-Champaign and Lafayette, Indiana, so I know what
-            "portrait photographer in the Midwest" can mean: open fields, golden light,
-            soft focus. It's a perfectly good genre. It's just not what I do.
-          </p>
-          <p>
-            What I do starts before the camera comes out. A portrait should have a reason —
-            not a brief necessarily, but a sense of what it's for and who it's of. We work
-            that out together, then find the location and light that fits it.
-          </p>
-        </div>
-        <div class="approach-image">
-          <img
-            src={asset(portraitImages[0].src)}
-            alt={portraitImages[0].alt}
-            width={portraitImages[0].width}
-            height={portraitImages[0].height}
-            loading="eager"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="uc-hero-split">
 
+        <div class="uc-hero-copy">
+          <span class="eyebrow">Portrait photographer</span>
+          <h1>Urbana-Champaign, Illinois.</h1>
+          <p class="lead" style="margin-top: var(--space-4);">
+            Portrait photography for the Urbana-Champaign area — UIUC faculty and students,
+            families, small businesses, and anyone who wants something more considered than
+            the usual Illinois photography fare.
+          </p>
+          <div class="uc-hero-image">
+            <img
+              src={asset(portraitImages[3].src)}
+              alt={portraitImages[3].alt}
+              width={portraitImages[3].width}
+              height={portraitImages[3].height}
+              loading="eager"
+            />
+          </div>
+        </div>
 
-  {/* ══ WHO THIS IS FOR ═══════════════════════════════════════════════ */}
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">Good for</span>
-      <h2>UIUC faculty, Illini, and the rest of Urbana-Champaign</h2>
-      <div class="who-grid">
-        <p>
-          University towns produce a particular kind of portrait need: researchers who need
-          something for their academic profile, students with a portfolio to build or a
-          milestone to mark, faculty who've put off getting a proper portrait for years.
-        </p>
-        <p>
-          I know that brief. You need something that looks like you actually wanted to be
-          photographed — not like you got cornered between a poster and a whiteboard. We can
-          make that.
-        </p>
-        <p>
-          Outside the university: Urbana and Champaign have families, small businesses, and
-          individuals who want portraits made with some care. Same work, same approach.
-        </p>
+        <div class="uc-hero-form">
+          <p class="uc-form-label">Book your session, or ask me a question — I'll reply within 1–2 days.</p>
+          <div class="hs-form-frame" data-region="na2" data-form-id="9f5b63ee-d630-48ff-9a62-ecbaa7726cd5" data-portal-id="245952972"></div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -262,6 +232,68 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
   </section>
 
 
+  {/* ══ TESTIMONIALS ═════════════════════════════════════════════════ */}
+  <Testimonials variant="uc" />
+
+
+  {/* ══ THE APPROACH ══════════════════════════════════════════════════
+      Split: text left, portrait right.
+      [0] woman-closeup — B&W, direct gaze — strong for the professional/academic register.
+  ══════════════════════════════════════════════════════════════════ */}
+  <section class="section bg-strong">
+    <div class="container">
+      <div class="approach-split">
+        <div class="stack">
+          <p>
+            I'm based across both Urbana-Champaign and Lafayette, Indiana, so I know what
+            "portrait photographer in the Midwest" can mean: open fields, golden light,
+            soft focus. It's a perfectly good genre. It's just not what I do.
+          </p>
+          <p>
+            What I do starts before the camera comes out. A portrait should have a reason —
+            not a brief necessarily, but a sense of what it's for and who it's of. We work
+            that out together, then find the location and light that fits it.
+          </p>
+        </div>
+        <div class="approach-image">
+          <img
+            src={asset('zach_beauvais-photographer.webp')}
+            alt="Zach Beauvais, portrait photographer based in Urbana-Champaign and Lafayette"
+            width="3825"
+            height="4781"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  {/* ══ WHO THIS IS FOR ═══════════════════════════════════════════════ */}
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Good for</span>
+      <h2>UIUC faculty, Illini, and the rest of Urbana-Champaign</h2>
+      <div class="who-grid">
+        <p>
+          University towns produce a particular kind of portrait need: researchers who need
+          something for their academic profile, students with a portfolio to build or a
+          milestone to mark, faculty who've put off getting a proper portrait for years.
+        </p>
+        <p>
+          I know that brief. You need something that looks like you actually wanted to be
+          photographed — not like you got cornered between a poster and a whiteboard. We can
+          make that.
+        </p>
+        <p>
+          Outside the university: Urbana and Champaign have families, small businesses, and
+          individuals who want portraits made with some care. Same work, same approach.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
   {/* ══ FAQ ═══════════════════════════════════════════════════════════ */}
   <section class="section">
     <div class="container">
@@ -280,6 +312,10 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
           <p class="faq-q">{faqData[2].q}</p>
           <p class="faq-a">{faqData[2].a}</p>
         </div>
+        <div class="faq-item">
+          <p class="faq-q">{faqData[3].q}</p>
+          <p class="faq-a">{faqData[3].a}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -288,7 +324,7 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
   {/* ══ CTA ═══════════════════════════════════════════════════════════ */}
   <CTABand
     eyebrow="Based in Urbana-Champaign"
-    heading="Get in touch"
+    heading="Urbana-Champaign sessions — let's talk."
     body="Tell me what you're after — what the portraits are for, what you want them to do, what you're unsure about. We'll figure out the rest."
     primaryHref={route('contact/')}
     primaryLabel="Get in touch"
@@ -299,10 +335,52 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
 </BaseLayout>
 
 <style>
-  /* Square crop for the B&W close-up portrait used on this page */
-  .approach-image { aspect-ratio: 1 / 1; }
   .pswp-thumb { display: block; }
+
+  /* ── UC hero split ──────────────────────────────────────────────── */
+  .uc-hero-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .uc-hero-form {
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-lg);
+    padding: var(--space-7);
+  }
+
+  .uc-form-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .uc-hero-image {
+    margin-top: var(--space-6);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .uc-hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .uc-hero-split {
+      grid-template-columns: 1fr;
+    }
+    .uc-hero-image {
+      display: none;
+    }
+  }
 </style>
+
+<script src="https://js-na2.hsforms.net/forms/embed/245952972.js" defer></script>
 
 <script type="module">
   import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe-lightbox.esm.min.js';
