@@ -12,6 +12,6 @@
     "@astrojs/sitemap": "^3.7.2",
     "@fontsource/lora": "^5.2.8",
     "@fontsource/outfit": "^5.2.8",
-    "astro": "^6.2.2"
+    "astro": "^6.3.6"
   }
 }
