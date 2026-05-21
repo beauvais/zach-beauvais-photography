@@ -1,15 +1,7 @@
 ---
 // ─── Testimonials ───────────────────────────────────────────────────────────
-// Filler quotes — replace with real client testimonials when available.
-// Usage:
-//   <Testimonials />                    → homepage set (4 quotes, 2-col)
-//   <Testimonials variant="sessions" /> → sessions set (2 quotes, 2-col)
-//   <Testimonials variant="about" />    → about set (2 quotes, 2-col)
-//
-// To replace filler: edit the quote arrays below. Keep quotes specific.
-// Avoid: "amazing", "incredible", "passionate", generic praise.
 
-type Variant = 'homepage' | 'sessions' | 'about';
+type Variant = 'homepage' | 'sessions' | 'about' | 'lafayette';
 
 interface Props {
   variant?: Variant;
@@ -23,7 +15,7 @@ interface Testimonial {
 
 const { variant = 'homepage' } = Astro.props;
 
-// ── All filler testimonials ────────────────────────────────────────────────
+// ── All  testimonials ────────────────────────────────────────────────
 const all: Record<Variant, Testimonial[]> = {
   homepage: [
     {
@@ -55,6 +47,18 @@ const all: Record<Variant, Testimonial[]> = {
     }
   ],
   about: [],
+  lafayette: [
+    {
+      quote: "I generally hate photos of myself but I did actually really like a couple of the ones he took of me! And he did help make it a bit less scary by being so nice!!",
+      name: "Kitty",
+      context: "Artistic exploration",
+    },
+    {
+      quote: "I had such a great time. He provided a comfortable environment and we were able to collaborate on the creative process of the photos. Super happy with how the pictures came out!",
+      name: "Lydia",
+      context: "Personal session",
+    },
+  ],
 };
 
 const testimonials = all[variant];

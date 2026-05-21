@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
 import { asset, route } from '../lib/paths';
 import { pricing, portraitImages } from '../content/data';
 
@@ -54,77 +55,38 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
   schema={schema}
 >
 
-  {/* ══ PAGE HEADER ══════════════════════════════════════════════════ */}
-  <section class="page-header">
-    <div class="container">
-      <span class="eyebrow">Portrait photographer</span>
-      <h1>Lafayette &amp; West Lafayette, Indiana.</h1>
-      <p class="lead" style="margin-top: var(--space-4); max-width: 52ch;">
-        Collaborative portrait photography for people in Lafayette, West Lafayette, and the wider
-        Purdue community — from personal brand work to family portraits to sessions that are just
-        for you.
-      </p>
-    </div>
-  </section>
-
-
-  {/* ══ THE APPROACH ══════════════════════════════════════════════════
-      Split: text left, portrait right.
-      [16] woman-pillar — colour, concrete pillar — fits "industrial space" line.
+  {/* ══ PAGE HEADER ══════════════════════════════════════════════════
+      Split layout on desktop: copy left, HubSpot form right.
+      Stacks to single column on mobile.
   ══════════════════════════════════════════════════════════════════ */}
-  <section class="section bg-strong">
+  <section class="page-header laf-hero">
     <div class="container">
-      <div class="approach-split">
-        <div class="stack">
-          <p>
-            Indiana has a particular kind of portrait photographer. Golden hour, open fields,
-            soft focus — beautiful work, and a lot of people do it well. I'm not that photographer.
-          </p>
-          <p>
-            A session with me starts with a conversation about what you're actually after — what the
-            photos are for, what you want them to say, what kind of person you want to look like in
-            them. Then we find a location that fits, and we work from there.
-          </p>
-          <p>
-            The Midwest has good light and nature. It also has concrete, brick, and industrial space
-            that nobody thinks to photograph in. I like both.
-          </p>
-        </div>
-        <div class="approach-image">
-          <img
-            src={asset(portraitImages[16].src)}
-            alt={portraitImages[16].alt}
-            width={portraitImages[16].width}
-            height={portraitImages[16].height}
-            loading="eager"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="laf-hero-split">
 
+        <div class="laf-hero-copy">
+          <span class="eyebrow">Portrait photographer</span>
+          <h1>Lafayette &amp; West Lafayette, Indiana.</h1>
+          <p class="lead" style="margin-top: var(--space-4);">
+            Collaborative portrait photography for people in Lafayette, West Lafayette, and the wider
+            Purdue community — from personal brand work to family portraits to sessions that are just
+            for you.
+          </p>
+          <div class="laf-hero-image">
+            <img
+              src={asset(portraitImages[23].src)}
+              alt={portraitImages[23].alt}
+              width={portraitImages[23].width}
+              height={portraitImages[23].height}
+              loading="eager"
+            />
+          </div>
+        </div>
 
-  {/* ══ WHO THIS IS FOR ═══════════════════════════════════════════════ */}
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">Good for</span>
-      <h2>Boilermakers, Hoosiers, and everyone else</h2>
-      <div class="who-grid">
-        <p>
-          I work with people building a brand or professional presence — social media, LinkedIn,
-          personal sites — families or couples who want portraits that feel like them rather than
-          like a template, and people who just want to see what a proper portrait session produces
-          when there's no agenda.
-        </p>
-        <p>
-          If you're at Purdue — student, faculty, researcher, or staff — I've made a lot of
-          portraits for people who need something better than a faculty page headshot.
-        </p>
-        <p>
-          Outside the university: Lafayette and West Lafayette have families, small businesses,
-          and individuals who want portraits made with some care. That's the same work, same
-          approach, same result.
-        </p>
+        <div class="laf-hero-form">
+          <p class="laf-form-label">Book your session, or ask me a question — I'll reply within 1–2 days.</p>
+          <div class="hs-form-frame" data-region="na2" data-form-id="9f5b63ee-d630-48ff-9a62-ecbaa7726cd5" data-portal-id="245952972"></div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -266,6 +228,72 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
   </section>
 
 
+  {/* ══ TESTIMONIALS ═════════════════════════════════════════════════ */}
+  <Testimonials variant="lafayette" />
+
+
+  {/* ══ THE APPROACH ══════════════════════════════════════════════════
+      Split: text left, portrait right.
+      [16] woman-pillar — colour, concrete pillar — fits "industrial space" line.
+  ══════════════════════════════════════════════════════════════════ */}
+  <section class="section bg-strong">
+    <div class="container">
+      <div class="approach-split">
+        <div class="stack">
+          <p>
+            Indiana has a particular kind of portrait photographer. Golden hour, open fields,
+            soft focus — beautiful work, and a lot of people do it well. I'm not that photographer.
+          </p>
+          <p>
+            A session with me starts with a conversation about what you're actually after — what the
+            photos are for, what you want them to say, what kind of person you want to look like in
+            them. Then we find a location that fits, and we work from there.
+          </p>
+          <p>
+            The Midwest has good light and nature. It also has concrete, brick, and industrial space
+            that nobody thinks to photograph in. I like both.
+          </p>
+        </div>
+        <div class="approach-image">
+          <img
+            src={asset(portraitImages[16].src)}
+            alt={portraitImages[16].alt}
+            width={portraitImages[16].width}
+            height={portraitImages[16].height}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  {/* ══ WHO THIS IS FOR ═══════════════════════════════════════════════ */}
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Good for</span>
+      <h2>Boilermakers, Hoosiers, and everyone else</h2>
+      <div class="who-grid">
+        <p>
+          I work with people building a brand or professional presence — social media, LinkedIn,
+          personal sites — families or couples who want portraits that feel like them rather than
+          like a template, and people who just want to see what a proper portrait session produces
+          when there's no agenda.
+        </p>
+        <p>
+          If you're at Purdue — student, faculty, researcher, or staff — I've made a lot of
+          portraits for people who need something better than a faculty page headshot.
+        </p>
+        <p>
+          Outside the university: Lafayette and West Lafayette have families, small businesses,
+          and individuals who want portraits made with some care. That's the same work, same
+          approach, same result.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
   {/* ══ FAQ ═══════════════════════════════════════════════════════════ */}
   <section class="section">
     <div class="container">
@@ -304,7 +332,51 @@ const schema = JSON.stringify([localBusiness, faqSchema]);
 
 <style>
 .pswp-thumb { display: block; }
+
+/* ── Lafayette hero split ───────────────────────────────────────── */
+.laf-hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.laf-hero-form {
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+}
+
+.laf-form-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+}
+
+.laf-hero-image {
+  margin-top: var(--space-6);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.laf-hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .laf-hero-split {
+    grid-template-columns: 1fr;
+  }
+  .laf-hero-image {
+    display: none;
+  }
+}
 </style>
+
+<script src="https://js-na2.hsforms.net/forms/embed/245952972.js" defer></script>
 
 <script type="module">
   import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe-lightbox.esm.min.js';
