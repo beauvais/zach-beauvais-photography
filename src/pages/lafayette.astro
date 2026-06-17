@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import { asset, route } from '../lib/paths';
-import { pricing, portraitImages, site } from '../content/data';
+import { pricing, portraitImages, schemaGraph } from '../content/data';
 
 const faqData = [
   {
@@ -24,25 +24,7 @@ const faqData = [
   }
 ];
 
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Zach Beauvais Photography",
-  "description": "Portrait photography in Lafayette and West Lafayette, Indiana. Collaborative sessions for individuals, families, and small businesses.",
-  "url": "https://zachbeauvais.com/lafayette/",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Lafayette",
-    "addressRegion": "IN",
-    "addressCountry": "US"
-  },
-  "areaServed": ["Lafayette", "West Lafayette", "Central Indiana", "Northern Indiana"],
-  "priceRange": "$350–$750",
-  "sameAs": [site.googleBusinessUrl, site.instagramUrl]
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
+const faqNode = {
   "@type": "FAQPage",
   "mainEntity": faqData.map(({ q, a }) => ({
     "@type": "Question",
@@ -51,7 +33,7 @@ const faqSchema = {
   }))
 };
 
-const schema = JSON.stringify([localBusiness, faqSchema]);
+const schema = schemaGraph(faqNode);
 ---
 
 <BaseLayout

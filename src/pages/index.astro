@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import { asset, route } from '../lib/paths';
-import { portraitImages, pricing, site } from '../content/data';
+import { portraitImages, pricing, site, schemaGraph } from '../content/data';
 
 // Hero image
 const heroImage = portraitImages[0];
@@ -34,30 +34,12 @@ const galleryImages = [
   portraitImages[15], // two-women-floor-laughing
 ];
 
-const localBusinessSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Zach Beauvais Photography",
-  "description": site.defaultDescription,
-  "url": "https://zachbeauvais.com",
-  "email": site.email,
-  "image": "https://zachbeauvais.com/portrait/Woman-monochrome-intense-kind.webp",
-  "areaServed": [
-    { "@type": "City", "name": "Lafayette", "containedInPlace": { "@type": "State", "name": "Indiana" } },
-    { "@type": "City", "name": "West Lafayette", "containedInPlace": { "@type": "State", "name": "Indiana" } },
-    { "@type": "City", "name": "Urbana-Champaign", "containedInPlace": { "@type": "State", "name": "Illinois" } },
-    { "@type": "City", "name": "Indianapolis", "containedInPlace": { "@type": "State", "name": "Indiana" } },
-    { "@type": "City", "name": "Chicago", "containedInPlace": { "@type": "State", "name": "Illinois" } }
-  ],
-  "priceRange": "$350–$750",
-  "sameAs": [site.instagramUrl, site.googleBusinessUrl]
-});
 ---
 
 <BaseLayout
   title="Home"
   description="Portrait photography in Lafayette, IN and Urbana-Champaign, IL. Collaborative sessions shaped by nature, street, and abstract photography. Editing included. From $350."
-  schema={localBusinessSchema}
+  schema={schemaGraph()}
 >
 
   {/* ══ HERO ══════════════════════════════════════════════════════════ */}

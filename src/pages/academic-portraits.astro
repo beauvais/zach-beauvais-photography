@@ -2,23 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import { asset, route } from '../lib/paths';
-import { portraitImages, pricing } from '../content/data';
+import { portraitImages, pricing, schemaGraph } from '../content/data';
 
-const schema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Zach Beauvais Photography",
-  "description": "Academic portrait photography in Lafayette, IN and Urbana-Champaign, IL. Faculty profiles, research bios, author photos, conference speakers. Sessions from $350. Editing included.",
-  "url": "https://zachbeauvais.com/academic-portraits/",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Lafayette",
-    "addressRegion": "IN",
-    "addressCountry": "US"
-  },
-  "areaServed": ["Lafayette", "West Lafayette", "Urbana-Champaign", "Indianapolis", "Chicago", "Indiana", "Illinois"],
-  "priceRange": "$350–$750"
-});
+const schema = schemaGraph();
 ---
 
 <BaseLayout

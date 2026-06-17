@@ -2,23 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import { asset, route } from '../lib/paths';
-import { portraitImages, landscapeImages, pricing } from '../content/data';
+import { portraitImages, landscapeImages, pricing, schemaGraph } from '../content/data';
 
-const schema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Zach Beauvais Photography",
-  "description": "Non-profit branding photography in Lafayette, IN and Urbana-Champaign, IL. Portraits, mission-in-action imagery, merch and logo photography, brand guidelines, and voice and tone for nonprofits and community organisations.",
-  "url": "https://zachbeauvais.com/non-profit-branding/",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Lafayette",
-    "addressRegion": "IN",
-    "addressCountry": "US"
-  },
-  "areaServed": ["Lafayette", "Urbana-Champaign", "Indianapolis", "Chicago", "Indiana", "Illinois"],
-  "priceRange": "$500+"
-});
+const schema = schemaGraph();
 ---
 
 <BaseLayout

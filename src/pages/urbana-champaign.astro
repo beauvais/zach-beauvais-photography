@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import { asset, route } from '../lib/paths';
-import { pricing, portraitImages, landscapeImages, site } from '../content/data';
+import { pricing, portraitImages, landscapeImages, schemaGraph } from '../content/data';
 
 const faqData = [
   {
@@ -24,25 +24,7 @@ const faqData = [
   }
 ];
 
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Zach Beauvais Photography",
-  "description": "Portrait photography in Urbana-Champaign, Illinois. Collaborative sessions for UIUC faculty and students, families, and small businesses.",
-  "url": "https://zachbeauvais.com/urbana-champaign/",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Urbana-Champaign",
-    "addressRegion": "IL",
-    "addressCountry": "US"
-  },
-  "areaServed": ["Urbana", "Champaign", "Urbana-Champaign", "Eastern Illinois"],
-  "priceRange": "$350–$750",
-  "sameAs": [site.googleBusinessUrl, site.instagramUrl]
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
+const faqNode = {
   "@type": "FAQPage",
   "mainEntity": faqData.map(({ q, a }) => ({
     "@type": "Question",
@@ -51,7 +33,7 @@ const faqSchema = {
   }))
 };
 
-const schema = JSON.stringify([localBusiness, faqSchema]);
+const schema = schemaGraph(faqNode);
 ---
 
 <BaseLayout

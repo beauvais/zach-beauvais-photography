@@ -3,13 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/sections/CTABand.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import { route } from '../lib/paths';
-import { pricing } from '../content/data';
+import { pricing, schemaGraph } from '../content/data';
 
 // All prices and session details come from src/content/data.ts
 // Edit there — changes reflect here and on the homepage automatically.
 
-const faqSchema = JSON.stringify({
-  "@context": "https://schema.org",
+const faqNode = {
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -85,13 +84,15 @@ const faqSchema = JSON.stringify({
       }
     }
   ]
-});
+};
+
+const schema = schemaGraph(faqNode);
 ---
 
 <BaseLayout
   title="Sessions &amp; Pricing"
   description={`Portrait sessions in Lafayette, IN from $${pricing.essential.price}. Collaborative, edited, and delivered — two formats or something bespoke.`}
-  schema={faqSchema}
+  schema={schema}
 >
 
   {/* ══ PAGE HEADER ══════════════════════════════════════════════════ */}

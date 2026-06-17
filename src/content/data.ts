@@ -193,3 +193,76 @@ export const site = {
   locationDetail: 'Lafayette, IN and Urbana-Champaign, IL (within 30 miles)',
   defaultDescription: 'Portrait photography in Lafayette, IN and Urbana-Champaign, IL. Collaborative sessions for personal brands and individuals — shaped by street and abstract photography. From $350.',
 };
+
+
+// ─── Structured data (schema.org) ─────────────────────────────────────────────
+//
+// One canonical business entity and one person, each with a stable @id, so every
+// page refers to the SAME business in Google's eyes (not several look-alikes).
+// Use schemaGraph() in a page's frontmatter and pass it to <BaseLayout schema={...}>.
+// Pass extra nodes (e.g. a page FAQ) as arguments: schemaGraph(faqNode).
+
+const BUSINESS_ID = 'https://zachbeauvais.com/#business';
+const PERSON_ID   = 'https://zachbeauvais.com/#person';
+
+export const businessNode = {
+  '@type': 'LocalBusiness',
+  '@id': BUSINESS_ID,
+  name: site.title,
+  description: site.defaultDescription,
+  url: 'https://zachbeauvais.com',
+  email: site.email,
+  image: 'https://zachbeauvais.com/portrait/Woman-monochrome-intense-kind.webp',
+  areaServed: [
+    { '@type': 'City', name: 'Lafayette',        containedInPlace: { '@type': 'State', name: 'Indiana' } },
+    { '@type': 'City', name: 'West Lafayette',   containedInPlace: { '@type': 'State', name: 'Indiana' } },
+    { '@type': 'City', name: 'Urbana-Champaign', containedInPlace: { '@type': 'State', name: 'Illinois' } },
+    { '@type': 'City', name: 'Indianapolis',     containedInPlace: { '@type': 'State', name: 'Indiana' } },
+    { '@type': 'City', name: 'Chicago',          containedInPlace: { '@type': 'State', name: 'Illinois' } },
+  ],
+  priceRange: '$350–$750',
+  sameAs: [site.instagramUrl, site.googleBusinessUrl],
+  founder: { '@id': PERSON_ID },
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      price: String(pricing.essential.price),
+      itemOffered: {
+        '@type': 'Service',
+        name: pricing.essential.name,
+        description: pricing.essential.description,
+      },
+    },
+    {
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      price: String(pricing.extended.price),
+      itemOffered: {
+        '@type': 'Service',
+        name: pricing.extended.name,
+        description: pricing.extended.description,
+      },
+    },
+  ],
+};
+
+export const personNode = {
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: site.name,
+  jobTitle: 'Portrait Photographer',
+  url: 'https://zachbeauvais.com/about',
+  sameAs: [site.instagramUrl],
+  worksFor: { '@id': BUSINESS_ID },
+};
+
+// Build a JSON-LD @graph string: the canonical business + person, plus any
+// page-specific nodes (FAQPage, etc.) passed as arguments. Page nodes should
+// NOT carry their own '@context' — the graph supplies it once.
+export function schemaGraph(...extraNodes: object[]): string {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [businessNode, personNode, ...extraNodes],
+  });
+}
