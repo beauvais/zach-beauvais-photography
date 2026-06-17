@@ -212,6 +212,7 @@ export const businessNode = {
   description: site.defaultDescription,
   url: 'https://zachbeauvais.com',
   email: site.email,
+  logo: 'https://zachbeauvais.com/logo.png',
   image: 'https://zachbeauvais.com/portrait/Woman-monochrome-intense-kind.webp',
   areaServed: [
     { '@type': 'City', name: 'Lafayette',        containedInPlace: { '@type': 'State', name: 'Indiana' } },
