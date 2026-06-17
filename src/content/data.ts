@@ -188,6 +188,7 @@ export const site = {
   email:          'zach@zachbeauvais.com',
   instagram:      'zach_of_the',
   instagramUrl:   'https://instagram.com/zach_of_the',
+  googleBusinessUrl: 'https://maps.google.com/?cid=163376993072810480',
   location:       'Lafayette, Indiana',
   locationDetail: 'Lafayette, IN and Urbana-Champaign, IL (within 30 miles)',
   defaultDescription: 'Portrait photography in Lafayette, IN and Urbana-Champaign, IL. Collaborative sessions for personal brands and individuals — shaped by street and abstract photography. From $350.',

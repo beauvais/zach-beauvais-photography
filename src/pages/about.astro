@@ -13,7 +13,8 @@ const personSchema = JSON.stringify({
   "worksFor": {
     "@type": "LocalBusiness",
     "name": site.title,
-    "url": Astro.site?.toString()
+    "url": Astro.site?.toString(),
+    "sameAs": [site.googleBusinessUrl, site.instagramUrl]
   },
   "url": new URL('/about', Astro.site).toString(),
   "sameAs": [site.instagramUrl]
