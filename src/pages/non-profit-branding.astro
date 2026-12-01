@@ -203,7 +203,7 @@ const schema = schemaGraph();
       <div class="session-layout">
         <div class="session-body">
           <p>
-            The branding session starts at $500. Before I pick up a camera, we'll spend
+            The branding session starts at ${pricing.branding.price}. Before I pick up a camera, we'll spend
             proper time talking — I want to understand your mission, your audiences, and
             what you're actually trying to say. That conversation shapes everything that
             comes after.
@@ -226,13 +226,14 @@ const schema = schemaGraph();
           <div>
             <h6>Non-Profit Branding Session</h6>
             <div class="pricing-amount" style="margin-top: var(--space-4);">
-              <span>From $</span>500
+              <span>From $</span>{pricing.branding.price}
             </div>
           </div>
           <ul class="pricing-features">
             <li>Extended brand and mission consultation</li>
             <li>Studio or on-location (or a mix of both)</li>
             <li>Portraits, environmental, and merch/branding photography</li>
+            <li>Commercial and brand usage licence included</li>
             <li>High-resolution digital delivery</li>
             <li>Editing always included</li>
             <li>Indianapolis: +${pricing.travel.indianapolis.fee} &nbsp;|&nbsp; Chicago: +${pricing.travel.chicago.fee}</li>

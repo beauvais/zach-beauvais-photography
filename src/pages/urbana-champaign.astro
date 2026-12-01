@@ -21,6 +21,10 @@ const faqData = [
   {
     q: "I'm UIUC faculty or staff — which session makes sense for a profile portrait?",
     a: "The Essential session (one hour, five edited portraits) covers most academic profile needs. We'd talk beforehand about what the portrait is for and what register it needs to hit."
+  },
+  {
+    q: "Do you do headshots, family portraits, or senior photos in Urbana-Champaign?",
+    a: "Yes. Headshots for LinkedIn, author bios, and UIUC faculty or staff pages fit well in an Essential session — one hour, five edited portraits, lit and staged to suit what you actually need rather than rushed off a checklist. Family sessions and senior or UIUC graduation portraits work in either format, shaped around the people and places involved rather than standard templates."
   }
 ];
 
@@ -260,7 +264,7 @@ const schema = schemaGraph(faqNode);
       <div class="who-grid">
         <p>
           University towns produce a particular kind of portrait need: researchers who need
-          something for their academic profile, students with a portfolio to build or a
+          <a href={route('academic-portraits/')}>academic portraits</a> for their faculty profile, students with a portfolio to build or a
           milestone to mark, faculty who've put off getting a proper portrait for years.
         </p>
         <p>
@@ -298,6 +302,10 @@ const schema = schemaGraph(faqNode);
         <div class="faq-item">
           <p class="faq-q">{faqData[3].q}</p>
           <p class="faq-a">{faqData[3].a}</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">{faqData[4].q}</p>
+          <p class="faq-a">{faqData[4].a}</p>
         </div>
       </div>
     </div>

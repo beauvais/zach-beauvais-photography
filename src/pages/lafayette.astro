@@ -21,6 +21,10 @@ const faqData = [
   {
     q: "I'm Purdue faculty or staff — which session works for a profile portrait?",
     a: "The Essential session (one hour, five edited portraits) covers most academic profile needs. We'd talk beforehand about what the portrait is for and what register it needs to hit."
+  },
+  {
+    q: "Do you do headshots, family portraits, or senior photos in Lafayette?",
+    a: "Yes. Headshots for LinkedIn, author bios, and company or faculty pages fit well in an Essential session — one hour, five edited portraits, lit and staged to suit what you actually need rather than rushed off a checklist. Family sessions and senior or Purdue graduation portraits work in either format, shaped around the people and places involved rather than standard templates."
   }
 ];
 
@@ -269,7 +273,7 @@ const schema = schemaGraph(faqNode);
         </p>
         <p>
           If you're at Purdue — student, faculty, researcher, or staff — I've made a lot of
-          portraits for people who need something better than a faculty page headshot.
+          <a href={route('academic-portraits/')}>academic portraits</a> for people who need something better than a faculty page headshot.
         </p>
         <p>
           Outside the university: Lafayette and West Lafayette have families, small businesses,
@@ -302,6 +306,10 @@ const schema = schemaGraph(faqNode);
         <div class="faq-item">
           <p class="faq-q">{faqData[3].q}</p>
           <p class="faq-a">{faqData[3].a}</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">{faqData[4].q}</p>
+          <p class="faq-a">{faqData[4].a}</p>
         </div>
       </div>
     </div>

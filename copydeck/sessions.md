@@ -9,7 +9,7 @@
 
 **Meta description:**
 ```
-Portrait sessions in Lafayette, IN from $350. Collaborative, edited, and delivered — two formats or something bespoke.
+Portrait and branding sessions in Lafayette, IN from $350. Collaborative, edited, and delivered — portrait sessions, small business and non-profit branding, or something bespoke.
 ```
 
 > **Note:** This description is generated dynamically but hardcoded for voice control. The previous version surfaced session names ("Essential Session or Exploration Session") which nobody searches for — the new version leads with location, price, and outcome.
@@ -22,7 +22,7 @@ Portrait sessions in Lafayette, IN from $350. Collaborative, edited, and deliver
 **H1:** `Sessions, pricing, and what you get.`
 **Lead:**
 ```
-Two formats — editing and delivery both included. If neither fits what you
+Three formats — editing and delivery always included. If none of them fits what you
 need, there's a bespoke option: tell me what you're after and we'll work it out.
 ```
 
@@ -38,6 +38,7 @@ need, there's a bespoke option: tell me what you're after and we'll work it out.
 
 - Essential card: `Book the essential session`
 - Extended card: `Book the exploration session`
+- Branding card: `Book a branding session`
 
 > **Notes:** Button copy uses the session name from `data.ts` automatically. The pattern "Book the [name]" is better than "Book now" — it's specific and doesn't feel generic. If the session names change in `data.ts`, the buttons update automatically.
 
@@ -86,6 +87,60 @@ get in touch and we'll arrange the details to suit.
 
 ---
 
+## SECTION: WHAT PEOPLE BOOK ME FOR
+
+**Eyebrow:** `What sessions are for`
+**H2:** `What people actually book me for.`
+**Lead:**
+```
+Most people start looking for a photographer with a specific label in mind.
+These sessions cover most of them, just approached differently.
+```
+
+**Headshots and author photos** *(Essential Session — $350)*
+```
+If you need a photograph for LinkedIn, a book jacket, a speaker bio, or a company page,
+an Essential session gives us an hour to make five portraits you will actually want to use.
+We figure out the setting and lighting together — in a studio, on location, with strobes or
+available light — so the images fit what you do rather than looking like a rushed
+ten-minute photo day.
+```
+
+**Family portraits** *(Essential Session — $350, or Exploration if you want longer)*
+```
+An hour is usually plenty for a family session, especially when kids are involved. We pick
+a place where people can move around instead of standing in a row, work quickly enough that
+nobody burns out, and leave with photographs that look like how you actually are together.
+Queer, blended, and chosen families are explicitly welcome here.
+```
+
+**Senior and graduation portraits** *(Essential ($350) or Exploration ($750))*
+```
+Whether you are finishing high school, an undergraduate degree at Purdue or Illinois, or a
+dissertation, a graduation portrait should look like the person who actually did the work.
+We choose a location that means something to you and build the session around who you are
+now, rather than running through a checklist of standard poses.
+```
+
+**Academics and researchers** *(Essential Session — $350)*
+```
+I work with faculty, postdocs, and researchers who need a stronger portrait for a
+department page, a grant profile, a keynote, or an academic press. The session is unhurried
+and conversational, and the result looks like a real person rather than a quick corridor
+snapshot.
+```
+Link: `Read more about academic portraits →` (`/academic-portraits/`)
+
+**Small businesses and non-profits** *(Branding Session — From $500, or Bespoke)*
+```
+When an organisation needs photographs of its people, its space, and its work, consistency
+matters less than character. We make portraits and environmental images that belong
+specifically to what you are building, not something that could sit on anyone else's website.
+```
+Link: `Read more about non-profit branding →` (`/non-profit-branding/`)
+
+---
+
 ---
 
 ## SECTION: TRAVEL
@@ -114,7 +169,7 @@ are included in the standard rate.
 
 **Card body — Indianapolis & Chicago:**
 ```
-Either session, same approach.
+Any session, same approach.
 ```
 
 **Below the grid:**
@@ -179,8 +234,7 @@ need images that look like the real thing, not a stock-photo version of it.
 
 **H5:** `Usage rights`
 ```
-Personal use is included with every session. For commercial or professional
-use — press kits, book covers, advertising — see the licensing section below.
+Personal use is included with every portrait session, and commercial brand use is included with the Branding Session. For professional or commercial add-ons — press kits, book covers, advertising — see the licensing section below.
 ```
 
 > **Notes:** "This isn’t a limitation, it’s a choice" is the strongest copy in this section. It preemptively defuses the objection before the visitor forms it. "Not a stock-photo version of it" is good for brands — it names what they’re trying to avoid. Keep both.
@@ -195,7 +249,7 @@ use — press kits, book covers, advertising — see the licensing section below
 **Lead:**
 ```
 I retain copyright — standard for any photographer. Personal use is included
-with every session. If the images are going somewhere more public or
+with every portrait session, and commercial brand use is included with the Branding Session. If portrait session images are going somewhere more public or
 commercial, here’s how that works.
 ```
 
@@ -205,14 +259,14 @@ commercial, here’s how that works.
 - Body: `Home, personal social media, prints, gifts. Anything for you personally — this covers it for the life of the images.`
 
 **Card 2 — +$200 (featured):**
-- Tier label: `+$200`
-- H5: `Creative & professional`
-- Body: `If the portraits are representing you professionally — a book cover, an album, a press kit, a portfolio — this extends the licence to cover professional self-promotion. For authors, musicians, artists, and independent creatives who need their image to live where their work does.`
-- Footnote: `Mention it when you book and it’ll be added to your invoice.`
+- Tier label: `+$200 · Included with Branding`
+- H5: `Creative and professional`
+- Body: `If the portraits are representing you professionally — a book cover, an album, a press kit, a portfolio, or a small business website — this extends the licence to cover professional and brand promotion. For authors, musicians, artists, independent creatives, small businesses, and non-profits who need their images to live where their work does.`
+- Footnote: `Included with the Branding Session at no extra charge. For Essential or Exploration sessions, mention it when you book and it’ll be added to your invoice.`
 
 **Card 3 — Custom quote:**
 - Tier label: `Custom quote`
-- H5: `Commercial & editorial`
+- H5: `Commercial and editorial`
 - Body: `For large-scale advertising, retail products, or wide editorial distribution. Because the reach is wider, we’ll put together a licence that fits the actual scope.`
 - CTA: `Get in touch` → `/contact/?session_type=commercial`
 
@@ -258,6 +312,24 @@ Yes. I'm happy to work around events — engagements, birthdays, graduations.
 Mention it when you get in touch and we'll plan from there.
 ```
 
+**Q: Do you do headshots?**
+```
+Yes. If you need portraits for LinkedIn, a book jacket, a speaker bio, or a staff
+directory, an Essential session gives us an hour to make five edited images with real
+variety. Whether we work in a studio with strobes or on location in available light,
+it is a collaborative session rather than a rushed assembly line, so you end up with
+photographs that actually look like you.
+```
+
+**Q: Do you shoot family or senior portraits?**
+```
+Yes. I approach family and senior sessions the same way I approach all portrait work —
+collaborative, unscripted, and shaped around the people in front of me. For most families,
+an Essential session (one hour) is the right length before anyone loses patience with a
+camera. For high school seniors, college or graduate milestones, or larger extended-family
+shoots, either session works depending on how much ground you want to cover.
+```
+
 **Q: What if the weather doesn't cooperate for an outdoor session?**
 ```
 First, we talk. Bad weather often means finding somewhere else — a covered
@@ -276,9 +348,7 @@ make something that actually looks like you work there on purpose.
 
 **Q: Can I book for my small business or brand?**
 ```
-Yes. I work with small businesses on brand imagery — the kind that looks like you
-made it, not like you bought it from a template site. Tell me what you're building
-and we'll figure out the right approach.
+Yes. The Branding Session starts at $500 and is built for small businesses and non-profits — portraits, space, merch, and brand imagery with commercial usage rights included. Tell me what you're building and we'll figure out the right scope.
 ```
 
 **Q: Are there any costs beyond the session price?**
@@ -290,9 +360,9 @@ options for studio work and outdoor spaces. There's usually an option that
 doesn't cost anything extra. If there is a cost, I'll be upfront before you book.
 ```
 
-**Q: What if neither session is quite what I need?**
+**Q: What if none of these sessions is quite what I need?**
 ```
-Get in touch and describe what you're after. The two formats work well for most
+Get in touch and describe what you're after. The three formats work well for most
 things, but not everything — if you need multiple locations, a bigger edit, ongoing
 work, or something I haven't listed, I'd rather figure out the right scope in
 conversation than have you pick a box that doesn't fit.

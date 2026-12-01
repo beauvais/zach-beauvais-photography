@@ -7,3 +7,7 @@ CLAUDE
 .env.local
 src/content/blog-archive/
 .claude/
+AGENTS.md
+GEMINI.md
+.agents/
+Project Board.md

@@ -67,8 +67,9 @@ We start with exploration, and work towards expression.
 **H2:** `We'll work for your brand, your family, or just yourself`.
 
 ```
-Practically, these sessions produce work you can use — faculty pages,
-research profiles, professional and social media content, a modeling portfolio.
+Practically, these sessions produce work you can use — headshots for LinkedIn
+or a book jacket, faculty pages and research profiles, senior and graduation
+portraits, small business content, or a modeling portfolio.
 
 But I'm equally interested in what sits outside the practical: someone
 exploring how they want to be seen; a couple or family making something

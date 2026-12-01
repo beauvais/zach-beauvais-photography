@@ -45,6 +45,22 @@ const faqNode = {
     },
     {
       "@type": "Question",
+      "name": "Do you do headshots?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If you need portraits for LinkedIn, a book jacket, a speaker bio, or a staff directory, an Essential session gives us an hour to make five edited images with real variety. Whether we work in a studio with strobes or on location in available light, it is a collaborative session rather than a rushed assembly line, so you end up with photographs that actually look like you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you shoot family or senior portraits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I approach family and senior sessions the same way I approach all portrait work — collaborative, unscripted, and shaped around the people in front of me. For most families, an Essential session (one hour) is the right length before anyone loses patience with a camera. For high school seniors, college or graduate milestones, or larger extended-family shoots, either session works depending on how much ground you want to cover."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What if the weather doesn't cooperate for an outdoor session?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -64,7 +80,7 @@ const faqNode = {
       "name": "Can I book for my small business or brand?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. I work with small businesses on brand imagery — the kind that looks like you made it, not like you bought it from a template site. Tell me what you're building and we'll figure out the right approach."
+        "text": "Yes. The Branding Session starts at $500 and is built for small businesses and non-profits — portraits, space, merch, and brand imagery with commercial usage rights included. Tell me what you're building and we'll figure out the right scope."
       }
     },
     {
@@ -77,10 +93,10 @@ const faqNode = {
     },
     {
       "@type": "Question",
-      "name": "What if neither session is quite what I need?",
+      "name": "What if none of these sessions is quite what I need?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Get in touch and describe what you're after. The two formats work well for most things, but not everything — if you need multiple locations, a bigger edit, ongoing work, or something I haven't listed, I'd rather figure out the right scope in conversation than have you pick a box that doesn't fit."
+        "text": "Get in touch and describe what you're after. The three formats work well for most things, but not everything — if you need multiple locations, a bigger edit, ongoing work, or something I haven't listed, I'd rather figure out the right scope in conversation than have you pick a box that doesn't fit."
       }
     }
   ]
@@ -91,7 +107,7 @@ const schema = schemaGraph(faqNode);
 
 <BaseLayout
   title="Sessions &amp; Pricing"
-  description={`Portrait sessions in Lafayette, IN from $${pricing.essential.price}. Collaborative, edited, and delivered — two formats or something bespoke.`}
+  description={`Portrait and branding sessions in Lafayette, IN from $${pricing.essential.price}. Collaborative, edited, and delivered — portrait sessions, small business and non-profit branding, or something bespoke.`}
   schema={schema}
 >
 
@@ -101,7 +117,7 @@ const schema = schemaGraph(faqNode);
       <span class="eyebrow">Sessions &amp; Pricing</span>
       <h1>Sessions, pricing, and what you get.</h1>
       <p class="lead" style="margin-top: var(--space-4); max-width: 52ch;">
-        Two formats — editing and delivery both included. If neither fits what you
+        Three formats — editing and delivery always included. If none of them fits what you
         need, there's a bespoke option: tell me what you're after and we'll work it out.
       </p>
     </div>
@@ -110,12 +126,12 @@ const schema = schemaGraph(faqNode);
 
   {/* ══ PRICING CARDS ════════════════════════════════════════════════
       Content (names, prices, features) comes from pricing in data.ts.
-      To reorder: swap the two <div class="pricing-card"> blocks.
+      To reorder: swap the <div class="pricing-card"> blocks.
       To hide one: wrap it in {/* ... *\/}
   ══════════════════════════════════════════════════════════════════ */}
   <section class="section">
     <div class="container">
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="pricing-card">
           <div>
             <h6>{pricing.essential.name}</h6>
@@ -152,6 +168,26 @@ const schema = schemaGraph(faqNode);
           <div class="pricing-footer">
             <a href={route('contact/?session_type=exploration')} class="btn btn-primary">
               Book the {pricing.extended.name.toLowerCase()}
+            </a>
+          </div>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <h6>{pricing.branding.name}</h6>
+            <div class="pricing-amount" style="margin-top: var(--space-4);">
+              <span>From $</span>{pricing.branding.price}
+            </div>
+            <p class="muted" style="font-size: var(--text-sm); margin-top: var(--space-3);">
+              {pricing.branding.description}
+            </p>
+          </div>
+          <ul class="pricing-features">
+            {pricing.branding.features.map(f => <li>{f}</li>)}
+          </ul>
+          <div class="pricing-footer">
+            <a href={route('contact/?session_type=bespoke')} class="btn btn-outline">
+              Book a branding session
             </a>
           </div>
         </div>
@@ -194,6 +230,75 @@ const schema = schemaGraph(faqNode);
   </section>
 
 
+  {/* ══ WHAT PEOPLE BOOK ME FOR ═══════════════════════════════════════ */}
+  <section class="section-md">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">What sessions are for</span>
+        <h2>What people actually book me for.</h2>
+        <p class="lead" style="margin-top: var(--space-4); max-width: 60ch;">
+          Most people start looking for a photographer with a specific label in mind.
+          These sessions cover most of them, just approached differently.
+        </p>
+      </div>
+      <div class="briefs-grid" style="margin-top: var(--space-7);">
+        <div class="brief-item">
+          <div class="brief-tier">Essential Session — ${pricing.essential.price}</div>
+          <h5>Headshots and author photos</h5>
+          <p class="muted" style="font-size: var(--text-sm);">
+            If you need a photograph for LinkedIn, a book jacket, a speaker bio, or a company page,
+            an Essential session gives us an hour to make five portraits you will actually want to use.
+            We figure out the setting and lighting together — in a studio, on location, with strobes or
+            available light — so the images fit what you do rather than looking like a rushed
+            ten-minute photo day.
+          </p>
+        </div>
+        <div class="brief-item">
+          <div class="brief-tier">Essential Session — ${pricing.essential.price}, or Exploration if you want longer</div>
+          <h5>Family portraits</h5>
+          <p class="muted" style="font-size: var(--text-sm);">
+            An hour is usually plenty for a family session, especially when kids are involved. We pick
+            a place where people can move around instead of standing in a row, work quickly enough that
+            nobody burns out, and leave with photographs that look like how you actually are together.
+            Queer, blended, and chosen families are explicitly welcome here.
+          </p>
+        </div>
+        <div class="brief-item">
+          <div class="brief-tier">Essential (${pricing.essential.price}) or Exploration (${pricing.extended.price})</div>
+          <h5>Senior and graduation portraits</h5>
+          <p class="muted" style="font-size: var(--text-sm);">
+            Whether you are finishing high school, an undergraduate degree at Purdue or Illinois, or a
+            dissertation, a graduation portrait should look like the person who actually did the work.
+            We choose a location that means something to you and build the session around who you are
+            now, rather than running through a checklist of standard poses.
+          </p>
+        </div>
+        <div class="brief-item">
+          <div class="brief-tier">Essential Session — ${pricing.essential.price}</div>
+          <h5>Academics and researchers</h5>
+          <p class="muted" style="font-size: var(--text-sm);">
+            I work with faculty, postdocs, and researchers who need a stronger portrait for a
+            department page, a grant profile, a keynote, or an academic press. The session is unhurried
+            and conversational, and the result looks like a real person rather than a quick corridor
+            snapshot.
+          </p>
+          <a href={route('academic-portraits/')} class="brief-link">Read more about academic portraits &rarr;</a>
+        </div>
+        <div class="brief-item">
+          <div class="brief-tier">Branding Session — From ${pricing.branding.price}, or Bespoke</div>
+          <h5>Small businesses and non-profits</h5>
+          <p class="muted" style="font-size: var(--text-sm);">
+            When an organisation needs photographs of its people, its space, and its work, consistency
+            matters less than character. We make portraits and environmental images that belong
+            specifically to what you are building, not something that could sit on anyone else's website.
+          </p>
+          <a href={route('non-profit-branding/')} class="brief-link">Read more about non-profit branding &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   {/* ══ TRAVEL ════════════════════════════════════════════════════════
       Travel fees come from pricing.travel in data.ts.
   ══════════════════════════════════════════════════════════════════ */}
@@ -223,7 +328,7 @@ const schema = schemaGraph(faqNode);
             <h5>{pricing.travel.indianapolis.label}</h5>
             <div class="travel-price">+${pricing.travel.indianapolis.fee}</div>
             <p class="muted" style="font-size: var(--text-sm);">
-              Either session, same approach.
+              Any session, same approach.
             </p>
           </div>
         </div>
@@ -232,7 +337,7 @@ const schema = schemaGraph(faqNode);
             <h5>{pricing.travel.chicago.label}</h5>
             <div class="travel-price">+${pricing.travel.chicago.fee}</div>
             <p class="muted" style="font-size: var(--text-sm);">
-              Either session, same approach.
+              Any session, same approach.
             </p>
           </div>
         </div>
@@ -307,8 +412,9 @@ const schema = schemaGraph(faqNode);
           <div class="included-item">
             <h5>Usage rights</h5>
             <p class="muted" style="font-size: var(--text-sm);">
-              Personal use is included with every session. For commercial or professional
-              use — press kits, book covers, advertising — see the licensing section below.
+              Personal use is included with every portrait session, and commercial brand use is
+              included with the Branding Session. For professional or commercial add-ons — press
+              kits, book covers, advertising — see the licensing section below.
             </p>
           </div>
         </div>
@@ -318,7 +424,7 @@ const schema = schemaGraph(faqNode);
 
 
   {/* ══ LICENSING ════════════════════════════════════════════════════
-      Three tiers: personal (included), creative/professional (+$200),
+      Three tiers: personal (included), creative/professional (+$200, included with Branding),
       commercial/editorial (custom quote). Collaboration note below.
   ══════════════════════════════════════════════════════════════════ */}
   <section class="section bg-soft">
@@ -328,7 +434,7 @@ const schema = schemaGraph(faqNode);
         <h2>Using your images.</h2>
         <p class="lead" style="margin-top: var(--space-5); max-width: 60ch;">
           I retain copyright — standard for any photographer. Personal use is included
-          with every session. If the images are going somewhere more public or
+          with every portrait session, and commercial brand use is included with the Branding Session. If portrait session images are going somewhere more public or
           commercial, here's how that works.
         </p>
       </div>
@@ -344,20 +450,20 @@ const schema = schemaGraph(faqNode);
         </div>
 
         <div class="licensing-card licensing-featured">
-          <div class="licensing-tier">+$200</div>
-          <h5>Creative &amp; professional</h5>
+          <div class="licensing-tier">+$200 · Included with Branding</div>
+          <h5>Creative and professional</h5>
           <p class="muted" style="font-size: var(--text-sm);">
             If the portraits are representing you professionally — a book cover, an album,
-            a press kit, a portfolio — this extends the licence to cover professional
-            self-promotion. For authors, musicians, artists, and independent creatives
-            who need their image to live where their work does.
+            a press kit, a portfolio, or a small business website — this extends the licence to cover professional
+            and brand promotion. For authors, musicians, artists, independent creatives,
+            small businesses, and non-profits who need their images to live where their work does.
           </p>
-          <p class="muted licensing-footnote">Mention it when you book and it'll be added to your invoice.</p>
+          <p class="muted licensing-footnote">Included with the Branding Session at no extra charge. For Essential or Exploration sessions, mention it when you book and it'll be added to your invoice.</p>
         </div>
 
         <div class="licensing-card">
           <div class="licensing-tier">Custom quote</div>
-          <h5>Commercial &amp; editorial</h5>
+          <h5>Commercial and editorial</h5>
           <p class="muted" style="font-size: var(--text-sm);">
             For large-scale advertising, retail products, or wide editorial distribution.
             Because the reach is wider, we'll put together a licence that fits the
@@ -421,6 +527,26 @@ const schema = schemaGraph(faqNode);
           </p>
         </details>
         <details class="faq-item">
+          <summary>Do you do headshots?</summary>
+          <p>
+            Yes. If you need portraits for LinkedIn, a book jacket, a speaker bio, or a staff
+            directory, an Essential session gives us an hour to make five edited images with real
+            variety. Whether we work in a studio with strobes or on location in available light,
+            it is a collaborative session rather than a rushed assembly line, so you end up with
+            photographs that actually look like you.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you shoot family or senior portraits?</summary>
+          <p>
+            Yes. I approach family and senior sessions the same way I approach all portrait work —
+            collaborative, unscripted, and shaped around the people in front of me. For most families,
+            an Essential session (one hour) is the right length before anyone loses patience with a
+            camera. For high school seniors, college or graduate milestones, or larger extended-family
+            shoots, either session works depending on how much ground you want to cover.
+          </p>
+        </details>
+        <details class="faq-item">
           <summary>What if the weather doesn't cooperate for an outdoor session?</summary>
           <p>
             First, we talk. Bad weather often means finding somewhere else — a covered
@@ -441,9 +567,9 @@ const schema = schemaGraph(faqNode);
         <details class="faq-item">
           <summary>Can I book for my small business or brand?</summary>
           <p>
-            Yes. I work with small businesses on brand imagery — the kind that looks like you
-            made it, not like you bought it from a template site. Tell me what you're building
-            and we'll figure out the right approach.
+            Yes. The Branding Session starts at $500 and is built for small businesses and
+            non-profits — portraits, space, merch, and brand imagery with commercial usage rights
+            included. Tell me what you're building and we'll figure out the right scope.
           </p>
         </details>
         <details class="faq-item">
@@ -457,9 +583,9 @@ const schema = schemaGraph(faqNode);
           </p>
         </details>
         <details class="faq-item">
-          <summary>What if neither session is quite what I need?</summary>
+          <summary>What if none of these sessions is quite what I need?</summary>
           <p>
-            Get in touch and describe what you're after. The two formats work well for most
+            Get in touch and describe what you're after. The three formats work well for most
             things, but not everything — if you need multiple locations, a bigger edit, ongoing
             work, or something I haven't listed, I'd rather figure out the right scope in
             conversation than have you pick a box that doesn't fit.
@@ -493,6 +619,41 @@ const schema = schemaGraph(faqNode);
     font-size: var(--text-sm);
     color: var(--color-muted);
     max-width: 64ch;
+  }
+
+  .briefs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8) var(--space-10);
+  }
+  .brief-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .brief-tier {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .brief-item h5 { margin: 0; }
+  .brief-link {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-top: var(--space-1);
+    align-self: flex-start;
+  }
+  .brief-link:hover { color: var(--color-accent); }
+  @media (max-width: 768px) {
+    .briefs-grid { grid-template-columns: 1fr; }
   }
 
   .travel-price {

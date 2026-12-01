@@ -9,8 +9,8 @@
 
 **Meta description:**
 ```
-Portrait photography for academics in Lafayette, IN and Urbana-Champaign, IL.
-Faculty profiles, research bios, author photos, conference speakers. Sessions from $350. Editing included.
+Academic portraits and faculty headshots in Lafayette, IN and Urbana-Champaign, IL.
+Collaborative sessions for Purdue and UIUC faculty, researchers, authors, and graduate students. From $350.
 ```
 
 **Slug:** `/academic-portraits/`
@@ -39,7 +39,7 @@ corridor. We can do better than that.
 ## SECTION: THE PROBLEM (NO EYEBROW — RUNS DIRECTLY UNDER HEADER)
 
 ```
-Was your profile photo taken at a conference, grabbed by a colleague with a
+Was your faculty headshot taken at a conference, grabbed by a colleague with a
 phone, or produced by the department's annual photo day with a borrowed
 backdrop and a photographer who had twelve minutes per person? It doesn't
 look like you — it looks like someone who was briefly photographed.
@@ -180,7 +180,7 @@ take it from there.
 - `faculty page` — appears multiple times throughout
 
 **On "headshots":**
-Academics often search "faculty headshots" or "professor headshots." These are out of scope per standing decisions, and the word doesn't appear in copy. The page earns the same search intent through "faculty portrait," "research profile photo," and the named platforms (Google Scholar, faculty page, etc.) — users searching for headshots who land here will understand immediately what they're getting instead. Don't add "headshots" to copy; it undermines the positioning.
+> **Updated standing note (Nov 2026):** "Headshots" is no longer out of scope. Academics regularly search `"faculty headshots"` or `"professor headshots"`; it is now fine (and strategically useful) to use the word in a **"this, not that"** frame — acknowledging what they searched for, then making clear they'll get a real, collaborative portrait rather than a flat passport-style mugshot.
 
 **Gaps to address before or during build:**
 

@@ -59,7 +59,7 @@ that out together, then work with location and light to explore it.
 
 ```
 University towns produce a particular kind of portrait need: researchers who need
-something for their academic profile, students with a portfolio to build or a
+[academic portraits](/academic-portraits/) for their faculty profile, students with a portfolio to build or a
 milestone to mark, faculty who've put off getting a proper portrait for years.
 
 Outside the university: Urbana and Champaign have families, small businesses, and
@@ -145,6 +145,9 @@ Get in touch and we'll figure out the right scope.
 
 **Q3:** Is parking manageable in Champaign-Urbana?
 **A3:** Street parking and city lots are generally easy in Champaign and Urbana. Campus parking is more restricted, so I'll suggest locations that account for that.
+
+**Q (added live in `urbana-champaign.astro`):** Do you do headshots, family portraits, or senior photos in Urbana-Champaign?
+**A:** Yes. Headshots for LinkedIn, author bios, and UIUC faculty or staff pages fit well in an Essential session — one hour, five edited portraits, lit and staged to suit what you actually need rather than rushed off a checklist. Family sessions and senior or UIUC graduation portraits work in either format, shaped around the people and places involved rather than standard templates.
 
 > FAQ section renders as static question/answer pairs (`.faq-list` / `.faq-item` / `.faq-q` / `.faq-a`). Also drives `FAQPage` JSON-LD schema (combined with LocalBusiness in a JSON array on the `schema` prop).
 

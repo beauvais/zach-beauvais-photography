@@ -69,7 +69,7 @@ than like a template, and people who just want to see what a proper portrait ses
 produces when there's no agenda.
 
 If you're at Purdue — student, faculty, researcher, or staff — I've made a lot of
-portraits for people who need something better than a faculty page headshot.
+[academic portraits](/academic-portraits/) for people who need something better than a faculty page headshot.
 
 Outside the university: Lafayette and West Lafayette have families, small businesses,
 and individuals who want portraits made with some care.
@@ -154,6 +154,9 @@ selection? Get in touch and we'll scope it together.
 
 **Q3:** I'm at Purdue — can we do the session on campus?
 **A3:** Yes. Purdue has some good architecture and interesting light. I'd suggest working around peak busy periods, but we can sort that out when we're planning.
+
+**Q (added live in `lafayette.astro`):** Do you do headshots, family portraits, or senior photos in Lafayette?
+**A:** Yes. Headshots for LinkedIn, author bios, and company or faculty pages fit well in an Essential session — one hour, five edited portraits, lit and staged to suit what you actually need rather than rushed off a checklist. Family sessions and senior or Purdue graduation portraits work in either format, shaped around the people and places involved rather than standard templates.
 
 > FAQ section renders as static question/answer pairs (`.faq-list` / `.faq-item` / `.faq-q` / `.faq-a`). Also drives `FAQPage` JSON-LD schema (combined with LocalBusiness in a JSON array on the `schema` prop).
 

@@ -105,6 +105,7 @@ If you need brand and communications work alongside the photography — a style 
 - Extended brand and mission consultation
 - Studio or on-location (or a mix of both)
 - Portraits, environmental, and merch/branding photography
+- Commercial and brand usage licence included
 - High-resolution delivery, editing always included
 - Indianapolis: +$100 | Chicago: +$250
 

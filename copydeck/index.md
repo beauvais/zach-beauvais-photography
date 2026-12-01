@@ -185,4 +185,4 @@ shaped by street and abstract photography. From $350.
 
 > **Note:** The homepage uses a slightly different description from the site default. The homepage version includes "Editing included" (a strong commercial signal) and leads with "nature" alongside street and abstract. Both are valid. The site default is only used as a fallback for pages that don't set their own description.
 
-**No headshots** — confirmed out of scope, not mentioned anywhere.
+> **Updated standing note (Nov 2026):** Headshots (along with family and senior/graduation portraits) are now **in scope**, framed as "this, not that" — keep the searchable category term while contrasting Zach's collaborative, distinctive work against generic defaults.
