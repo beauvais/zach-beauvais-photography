@@ -80,7 +80,7 @@ const faqNode = {
       "name": "Can I book for my small business or brand?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The Branding Session starts at $500 and is built for small businesses and non-profits — portraits, space, merch, and brand imagery with commercial usage rights included. Tell me what you're building and we'll figure out the right scope."
+        "text": `Yes. The Branding Session starts at $${pricing.branding.price} and is built for small businesses and non-profits — portraits, space, merch, and brand imagery with commercial usage rights included. Tell me what you're building and we'll figure out the right scope.`
       }
     },
     {
@@ -568,7 +568,7 @@ const schema = schemaGraph(faqNode);
         <details class="faq-item">
           <summary>Can I book for my small business or brand?</summary>
           <p>
-            Yes. The Branding Session starts at $500 and is built for small businesses and
+            Yes. The Branding Session starts at ${pricing.branding.price} and is built for small businesses and
             non-profits — portraits, space, merch, and brand imagery with commercial usage rights
             included. Tell me what you're building and we'll figure out the right scope.
           </p>

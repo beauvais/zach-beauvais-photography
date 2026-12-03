@@ -1,5 +1,5 @@
 # Location Landing Page — Urbana-Champaign, Illinois
-> **Status:** Draft — for review before building
+> **Status:** Built — `src/pages/urbana-champaign.astro`. Copydeck is authoritative; keep in sync with any page edits.
 
 ---
 
@@ -45,7 +45,7 @@ soft focus. It's a perfectly good genre. It's just not what I do.
 
 What I do starts before the camera comes out. A portrait should have a reason —
 not a brief necessarily, but a sense of what it's for and who it's of. We work
-that out together, then work with location and light to explore it.
+that out together, then find the location and light that fits it.
 ```
 
 > **Notes:** "Champaign-Urbana" (the informal reversed form) gets a natural appearance in the last paragraph. "I'm based across both Urbana-Champaign and Lafayette" establishes dual-location legitimacy — important for SEO and for users who want a local photographer. The middle paragraph echoes the faculty-page FAQ answer, which is strong territory for this audience.
@@ -61,6 +61,10 @@ that out together, then work with location and light to explore it.
 University towns produce a particular kind of portrait need: researchers who need
 [academic portraits](/academic-portraits/) for their faculty profile, students with a portfolio to build or a
 milestone to mark, faculty who've put off getting a proper portrait for years.
+
+I know that brief. You need something that looks like you actually wanted to be
+photographed — not like you got cornered between a poster and a whiteboard. We can
+make that.
 
 Outside the university: Urbana and Champaign have families, small businesses, and
 individuals who want [headshots](/headshots/) or portraits made with some care. Same work, same approach.
@@ -137,17 +141,20 @@ Get in touch and we'll figure out the right scope.
 **Eyebrow:** `Questions`
 **H2:** `A few things people ask`
 
-**Q1:** Where do sessions in Urbana-Champaign typically take place?
-**A1:** It depends on what the portrait needs. The UIUC campus, downtown Champaign, and the surrounding area all have good spots. We figure it out together once I know what you're after.
+**Q1:** What actually happens in a session? Do I need to prepare anything?
+**A1:** We have a conversation first — about what you're after, what the photos are for, what kind of location might fit. If you have a clear vision, it's worth thinking about outfits ahead of time; some people bring a couple of options. If you don't have a specific look in mind, that's fine too — wear what you'd wear. I'll direct enough to keep things moving without making it feel staged.
 
-**Q2:** I'm UIUC faculty or staff — which session makes sense for a profile portrait?
-**A2:** The Essential session (one hour, five edited portraits) covers most academic profile needs. We'd talk beforehand about what the portrait is for and what register it needs to hit.
+**Q2:** How long until I get my portraits?
+**A2:** Usually within two weeks of the session. I'll send a link to your edited portraits as a private gallery — high-resolution files, yours to download and keep.
 
-**Q3:** Is parking manageable in Champaign-Urbana?
-**A3:** Street parking and city lots are generally easy in Champaign and Urbana. Campus parking is more restricted, so I'll suggest locations that account for that.
+**Q3:** Where do sessions in Urbana-Champaign take place?
+**A3:** Wherever fits the portrait — the UIUC campus, downtown Champaign, Urbana's older residential streets, spots around the Boneyard Creek. We work it out together based on what you're after. If you have somewhere in mind, say so.
 
-**Q (added live in `urbana-champaign.astro`):** Do you do headshots, family portraits, or senior photos in Urbana-Champaign?
-**A:** Yes. Headshots for LinkedIn, author bios, and UIUC faculty or staff pages fit well in an Essential session — one hour, five edited portraits, lit and staged to suit what you actually need rather than rushed off a checklist. Family sessions and senior or UIUC graduation portraits work in either format, shaped around the people and places involved rather than standard templates.
+**Q4:** I'm UIUC faculty or staff — which session makes sense for a profile portrait?
+**A4:** The Essential session (one hour, five edited portraits) covers most academic profile needs. We'd talk beforehand about what the portrait is for and what register it needs to hit.
+
+**Q5:** Do you do headshots, family portraits, or senior photos in Urbana-Champaign?
+**A5:** Yes. Headshots for LinkedIn, author bios, and UIUC faculty or staff pages fit well in an Essential session — one hour, five edited portraits, lit and staged to suit what you actually need rather than rushed off a checklist. Family sessions and senior or UIUC graduation portraits work in either format, shaped around the people and places involved rather than standard templates.
 
 > FAQ section renders as static question/answer pairs (`.faq-list` / `.faq-item` / `.faq-q` / `.faq-a`). Also drives `FAQPage` JSON-LD schema (combined with LocalBusiness in a JSON array on the `schema` prop).
 
@@ -156,7 +163,7 @@ Get in touch and we'll figure out the right scope.
 ## SECTION: CTA
 
 **Eyebrow:** `Based in Urbana-Champaign`
-**H2:** `Get in touch`
+**H2:** `Urbana-Champaign sessions — let's talk.`
 **Body:**
 ```
 Tell me what you're after — what the portraits are for, what kind of images you want,
