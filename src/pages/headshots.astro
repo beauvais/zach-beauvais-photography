@@ -1,0 +1,374 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import { asset, route } from '../lib/paths';
+import { portraitImages, brandAndLocationImages, pricing, schemaGraph } from '../content/data';
+
+const faqData = [
+  {
+    q: "Do you shoot headshots in a studio or on location?",
+    a: "Both. We decide together based on what the portraits need to do. If you want a clean, controlled backdrop with studio strobes, we can book a studio space or set up lighting indoors. If an office, architectural setting, or outdoor location with available light fits your work better, we shoot there. If a chosen studio space carries a rental fee, I will tell you up front before you book."
+  },
+  {
+    q: "What should I wear, and can I bring a change of clothes?",
+    a: "Wear something you actually feel comfortable wearing to do your job, not a costume you bought the night before. Solid tones and textured fabrics tend to photograph better than busy micro-patterns or loud logos. Bringing two or three options — say, one jacket or collared shirt and one more relaxed layer — is a straightforward way to get real variety across your five finished portraits."
+  },
+  {
+    q: "How many headshots do I get, and how long does delivery take?",
+    a: "The Essential Session includes five professionally edited portraits selected by you from a curated proof gallery. Finished high-resolution files arrive in a private online gallery within one to two weeks. If you are working against a book-jacket or conference bio deadline, mention it when you get in touch so we can plan around your date."
+  },
+  {
+    q: "What about usage rights for LinkedIn, a book jacket, or a company website?",
+    a: `Essential Sessions cover personal and profile use — LinkedIn, personal social media, prints, and author or speaker bios. Team headshots start at $${pricing.branding.price} under a Branding Session with commercial licensing included. For a personal session that needs a book-cover or commercial promo licence, you can add a creative and professional licence for $200.`
+  },
+  {
+    q: "How do team headshots work?",
+    a: `I come to your office or space for a fixed block of time, either as an organised team session or a drop-in window for anyone who needs their photo updated. Because these represent your business or organisation, team headshots are commercially licenced under a Branding Session starting at $${pricing.branding.price}.`
+  }
+];
+
+const faqNode = {
+  "@type": "FAQPage",
+  "mainEntity": faqData.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a }
+  }))
+};
+
+const schema = schemaGraph(faqNode);
+
+// Add any additional headshot portraits here — the masonry cluster renders all items.
+const headshotGallery = [
+  {
+    src: 'portrait/woman-monochrome-window-subtle-smile-4x5.webp',
+    alt: 'Portrait — woman at window, subtle smile, monochrome',
+    width: 1064,
+    height: 1330,
+  },
+  portraitImages[9],
+  portraitImages[20],
+  {
+    src: 'portrait/woman-window-giving-directions-4x5.webp',
+    alt: 'Portrait — woman at window, animated, monochrome',
+    width: 1330,
+    height: 1662,
+  },
+  portraitImages[3],
+  portraitImages[6],
+];
+---
+
+<BaseLayout
+  title="Headshot Photography — LinkedIn, Author Photos, and Professional Portraits"
+  description={`Headshots in Lafayette, IN and Urbana-Champaign, IL for LinkedIn, book jackets, speaker bios, and teams. Personal sessions $${pricing.essential.price}; team headshots from $${pricing.branding.price}.`}
+  schema={schema}
+>
+
+  {/* ══ PAGE HEADER ══════════════════════════════════════════════════ */}
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">Professional, not impersonal</span>
+      <h1>Headshots for one person, or the whole team.</h1>
+      <p class="lead" style="margin-top: var(--space-4); max-width: 52ch;">
+        I shoot headshots in Lafayette, Indiana and Urbana-Champaign, Illinois — in a studio
+        or on location.
+      </p>
+    </div>
+  </section>
+
+
+  {/* ══ PERSONAL AND TEAM ═════════════════════════════════════════════
+      Runs directly under header. Split: Personal + Team copy + compact CTAs left,
+      brandAndLocationImages[10] right.
+  ══════════════════════════════════════════════════════════════════ */}
+  <section class="section bg-strong">
+    <div class="container">
+      <div class="approach-split">
+        <div>
+          <div class="team-block">
+            <h5>Personal professional headshots</h5>
+            <p>
+              So many people need a set of proper professional portraits: book jackets, speaker
+              bios, faculty listings, or even LinkedIn profile pics. But professional doesn't mean
+              impersonal. We can make personal professional headshots work for what you do —
+              whether that's a business, a project, or your art.
+            </p>
+            <div class="inline-cta">
+              <div class="inline-cta-text">
+                <strong>Personal sessions — from ${pricing.essential.price}</strong>
+                <span class="inline-cta-note">1 hour, 5 edited portraits, editing included.</span>
+              </div>
+              <a href={route('contact/?session_type=essential')} class="btn btn-primary btn-sm">
+                Book a session
+              </a>
+            </div>
+          </div>
+
+          <div class="team-block">
+            <h5>Team headshots</h5>
+            <p>
+              Teams and team members need images that show the world how you work. We can make a
+              collection of headshots (one for each team member), or get creative with some group
+              and on-location environmental portraits. I come to you for either an organised team
+              session or a drop-in window for anyone who needs their photo updated.
+            </p>
+            <div class="inline-cta">
+              <div class="inline-cta-text">
+                <strong>Team headshots and branding — from ${pricing.branding.price}</strong>
+                <span class="inline-cta-note">Commercial licensing included, scoped to your team.</span>
+              </div>
+              <a href={route('contact/?session_type=bespoke')} class="btn btn-accent btn-sm">
+                Scope a team session
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach-image">
+          <img
+            src={asset(brandAndLocationImages[10].src)}
+            alt={brandAndLocationImages[10].alt}
+            width={brandAndLocationImages[10].width}
+            height={brandAndLocationImages[10].height}
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  {/* ══ PHOTO CLUSTER ═════════════════════════════════════════════════
+      Extensible masonry cluster (PhotoSwipe lightbox). Add items to headshotGallery above.
+  ══════════════════════════════════════════════════════════════════ */}
+  <section class="section-sm">
+    <div class="container">
+      <div class="strip-masonry">
+        {headshotGallery.map((img) => (
+          <div class="strip-masonry-item">
+            <a
+              href={asset(img.src)}
+              data-pswp-width={img.width}
+              data-pswp-height={img.height}
+              data-pswp-id={img.src.split('/').pop()?.replace(/\.[^.]+$/, '').toLowerCase()}
+              class="pswp-thumb"
+            >
+              <img
+                src={asset(img.src)}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+              />
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  {/* ══ SESSIONS AND PRICING ══════════════════════════════════════════ */}
+  <section class="section bg-soft">
+    <div class="container">
+      <span class="eyebrow">Sessions and Pricing</span>
+      <h2>Built around the Essential Session.</h2>
+      <div class="session-layout">
+        <div class="session-body">
+          <p>
+            Personal professional headshots run on the {pricing.essential.name} ($
+            {pricing.essential.price}): one hour, one location, and five edited high-resolution
+            portraits delivered online. Editing is always included.
+          </p>
+          <p>
+            Travel is included within 30 miles of Lafayette, Indiana or Urbana-Champaign,
+            Illinois. Indianapolis adds ${pricing.travel.indianapolis.fee} and Chicago adds $
+            {pricing.travel.chicago.fee}. If you want a rented studio space, I will flag any fee
+            before you book.
+          </p>
+          <p>
+            Need twenty personal portraits and three hours? Book an {pricing.extended.name} ($
+            {pricing.extended.price}). For businesses and teams, commercially licenced sessions
+            start at ${pricing.branding.price}.
+          </p>
+        </div>
+
+        <div class="pricing-card featured session-card">
+          <div>
+            <h6>{pricing.essential.name}</h6>
+            <div class="pricing-amount" style="margin-top: var(--space-4);">
+              <span>$</span>{pricing.essential.price}
+            </div>
+          </div>
+          <ul class="pricing-features">
+            <li>1 hour, 1 location</li>
+            <li>Studio or on-location, strobes or available light</li>
+            <li>5 edited high-resolution portraits</li>
+            <li>Private online gallery delivery</li>
+            <li>Editing always included</li>
+          </ul>
+          <div class="pricing-footer">
+            <a href={route('contact/?session_type=essential')} class="btn btn-primary">
+              Book the {pricing.essential.name.toLowerCase()}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  {/* ══ FAQ ═══════════════════════════════════════════════════════════ */}
+  <section class="section">
+    <div class="container container-narrow">
+      <div class="section-header">
+        <span class="eyebrow">Questions</span>
+        <h2>Common headshot questions</h2>
+      </div>
+      <div class="faq-list" style="margin-top: var(--space-7);">
+        {faqData.map(({ q, a }) => (
+          <details class="faq-item">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  {/* ══ CTA ═══════════════════════════════════════════════════════════ */}
+  <CTABand
+    eyebrow="Get in touch"
+    heading="Let's sort out your headshots."
+    body="Tell me if this is for you or your team, and roughly when you need the photos. We'll figure out the rest from there."
+    primaryHref={route('contact/?session_type=essential')}
+    primaryLabel="Get in touch"
+    secondaryHref={route('sessions/')}
+    secondaryLabel="See sessions and pricing"
+  />
+
+</BaseLayout>
+
+<style>
+  .approach-split { align-items: start; }
+  .approach-image { position: sticky; top: var(--space-8); }
+
+  .team-block { margin-top: var(--space-7); }
+  .team-block:first-child { margin-top: 0; }
+  .team-block h5 { margin: 0; }
+  .team-block p { margin-top: var(--space-2); }
+
+  .inline-cta {
+    margin-top: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg, var(--radius));
+    background: var(--color-surface);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .inline-cta-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1 1 20ch;
+  }
+  .inline-cta-text strong {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-primary);
+  }
+  .inline-cta-note {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--color-muted);
+  }
+  .inline-cta .btn { flex-shrink: 0; }
+
+  .pswp-thumb { display: block; }
+
+  .session-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: var(--space-10);
+    align-items: start;
+    margin-top: var(--space-6);
+  }
+  .session-body p { margin-top: var(--space-5); }
+  .session-body p:first-child { margin-top: 0; }
+  .session-card { position: sticky; top: var(--space-8); }
+
+  .faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-border); }
+  details.faq-item { padding: 0; border-bottom: 1px solid var(--color-border); }
+  details.faq-item:first-child { border-top: none; }
+  .faq-item summary {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-primary);
+    padding: var(--space-5) 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-family: var(--font-sans);
+    font-size: var(--text-xl);
+    font-weight: 300;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    transition: transform var(--transition);
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p { padding-bottom: var(--space-5); color: var(--color-muted); font-size: var(--text-sm); }
+
+  @media (max-width: 960px) {
+    .approach-image { position: static; }
+    .session-layout { grid-template-columns: 1fr; }
+    .session-card { position: static; }
+  }
+</style>
+
+<script type="module">
+  import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe-lightbox.esm.min.js';
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: document.body,
+    children: 'a[data-pswp-width]',
+    pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.min.js'),
+    history: false,
+  });
+
+  lightbox.on('afterInit', () => {
+    const pswp = lightbox.pswp;
+    const setHash = () => {
+      const id = pswp.currSlide?.data.element?.dataset.pswpId;
+      if (id) history.replaceState(null, '', `#${id}`);
+    };
+    pswp.on('change', setHash);
+    setHash();
+    pswp.on('destroy', () => {
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+
+  lightbox.init();
+
+  const hash = location.hash.slice(1);
+  if (hash) {
+    const links = Array.from(document.querySelectorAll('a[data-pswp-width]'));
+    const index = links.findIndex(a => a.dataset.pswpId === hash);
+    if (index !== -1) lightbox.loadAndOpen(index);
+  }
+</script>

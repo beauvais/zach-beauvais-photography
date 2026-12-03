@@ -52,7 +52,7 @@ just convenient. Then we work.
 **H2:** `Individuals, families, and Indy businesses`
 
 ```
-Indianapolis has a bigger professional pool than Lafayette — more people building brands,
+Indianapolis has a bigger professional pool than Lafayette — more people needing [headshots](/headshots/) or building brands,
 more small businesses that need imagery that looks like them rather than like a stock
 library. That's most of what I do there.
 

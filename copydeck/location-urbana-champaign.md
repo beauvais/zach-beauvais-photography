@@ -63,7 +63,7 @@ University towns produce a particular kind of portrait need: researchers who nee
 milestone to mark, faculty who've put off getting a proper portrait for years.
 
 Outside the university: Urbana and Champaign have families, small businesses, and
-individuals who want portraits made with some care. Same work, same approach.
+individuals who want [headshots](/headshots/) or portraits made with some care. Same work, same approach.
 ```
 
 > **Notes:** H2 hits UIUC, Illini, Urbana, and Champaign in one shot. The last paragraph ensures non-university visitors don't feel like an afterthought. "Same work, same approach" mirrors the Lafayette page — fine, they're for different audiences.

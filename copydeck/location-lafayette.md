@@ -63,8 +63,8 @@ that nobody thinks to photograph in. I like both.
 **H2:** `Boilermakers, Hoosiers, and everyone else`
 
 ```
-I work with people building a brand or
-professional presence (think social media, linkedin, personal website), families or couples who want portraits that feel like them rather
+I work with people needing [headshots](/headshots/) or building a
+brand or professional presence (think social media, linkedin, personal website), families or couples who want portraits that feel like them rather
 than like a template, and people who just want to see what a proper portrait session
 produces when there's no agenda.
 

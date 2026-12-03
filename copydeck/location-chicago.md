@@ -59,7 +59,7 @@ Chicago has more photographers per square mile than anywhere else I work. If you
 found your way here, you're probably looking for something specific — a particular
 approach, a particular kind of portrait, something you haven't found closer to home.
 
-I work with individuals building a personal or professional brand, families who want
+I work with individuals needing [headshots](/headshots/) or building a personal or professional brand, families who want
 portraits that feel true rather than tidy, and small businesses that need imagery
 with some character to it. The same work I do everywhere, in a city that gives it
 more room.

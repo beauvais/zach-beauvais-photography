@@ -105,6 +105,7 @@ We figure out the setting and lighting together — in a studio, on location, wi
 available light — so the images fit what you do rather than looking like a rushed
 ten-minute photo day.
 ```
+Link: `Read more about headshots →` (`/headshots/`)
 
 **Family portraits** *(Essential Session — $350, or Exploration if you want longer)*
 ```
