@@ -69,6 +69,8 @@ These appear as alt text / muted caption beneath the three abstract images.
 A selection of landscape and abstract work that informs the portraits I make.
 ```
 
+**CTA:** `See landscape and abstract work` → `/portfolio/landscape/`
+
 > **Notes:** The caption does exactly enough. It makes the connection without over-explaining it. Leave it alone unless the images change dramatically.
 
 ---

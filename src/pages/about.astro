@@ -4,6 +4,12 @@ import CTABand from '../components/sections/CTABand.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import { asset, route } from '../lib/paths';
 import { site, pricing, schemaGraph } from '../content/data';
+
+const abstractTrio = [
+  { src: 'abstract/abstract_close.webp',    alt: 'Abstract photography — texture study', width: 1600, height: 2000 },
+  { src: 'abstract/abstract_snow.webp',     alt: 'Abstract winter light study',          width: 2000, height: 1600 },
+  { src: 'abstract/abstract_portrait.webp', alt: 'Abstract study',                       width: 1330, height: 2000 },
+];
 ---
 
 <BaseLayout
@@ -81,14 +87,30 @@ and don't perform for the camera.
   ══════════════════════════════════════════════════════════════════ */}
   <section class="section bg-strong">
     <div class="container">
-      <div class="abstract-trio">
-        <div class="abstract-trio-item"><img src={asset('abstract/abstract_close.webp')}    alt="Abstract photography — texture study" width="1600" height="2000" loading="lazy" /></div>
-        <div class="abstract-trio-item"><img src={asset('abstract/abstract_snow.webp')}      alt="Abstract winter light study"          width="2000" height="1600" loading="lazy" /></div>
-        <div class="abstract-trio-item"><img src={asset('abstract/abstract_portrait.webp')} alt="Abstract study"                       width="1330" height="2000" loading="lazy" /></div>
+      <div
+        class="abstract-trio"
+        style={`--trio-cols: ${abstractTrio.map((img) => `${img.width / img.height}fr`).join(' ')};`}
+      >
+        {abstractTrio.map((img) => (
+          <div class="abstract-trio-item">
+            <a
+              href={asset(img.src)}
+              data-pswp-width={img.width}
+              data-pswp-height={img.height}
+              data-pswp-id={img.src.split('/').pop()?.replace(/\.[^.]+$/, '').toLowerCase()}
+              class="pswp-thumb"
+            >
+              <img src={asset(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" />
+            </a>
+          </div>
+        ))}
       </div>
-      <p class="muted" style="font-size: var(--text-sm); margin-top: var(--space-4);">
-        A selection of landscape and abstract work that informs the portraits I make.
-      </p>
+      <div class="abstract-trio-footer">
+        <p class="muted" style="font-size: var(--text-sm);">
+          A selection of landscape and abstract work that informs the portraits I make.
+        </p>
+        <a href={route('portfolio/landscape/')} class="btn btn-outline">See landscape and abstract work</a>
+      </div>
     </div>
   </section>
 
@@ -149,18 +171,91 @@ and don't perform for the camera.
 
 </BaseLayout>
 
+<script type="module">
+  import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe-lightbox.esm.min.js';
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: document.body,
+    children: 'a[data-pswp-width]',
+    pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.min.js'),
+    history: false,
+  });
+
+  lightbox.on('afterInit', () => {
+    const pswp = lightbox.pswp;
+
+    const setHash = () => {
+      const id = pswp.currSlide?.data.element?.dataset.pswpId;
+      if (id) history.replaceState(null, '', `#${id}`);
+    };
+
+    pswp.on('change', setHash);
+    setHash();
+
+    pswp.on('destroy', () => {
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+
+  lightbox.init();
+
+  const hash = location.hash.slice(1);
+  if (hash) {
+    const links = Array.from(document.querySelectorAll('a[data-pswp-width]'));
+    const index = links.findIndex(a => a.dataset.pswpId === hash);
+    if (index !== -1) lightbox.loadAndOpen(index);
+  }
+</script>
+
 <style>
   /* Sticky image — behaviour specific to this page's long bio layout */
   .about-image { position: sticky; top: 6rem; }
 
-  /* Abstract trio — used only on this page */
-  .abstract-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
-  .abstract-trio-item { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); }
-  .abstract-trio-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* Abstract trio — equal-height row at natural aspect ratios, no cropping */
+  .abstract-trio {
+    display: grid;
+    grid-template-columns: var(--trio-cols);
+    gap: var(--space-3);
+    align-items: start;
+  }
+  .abstract-trio-item {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+  .pswp-thumb {
+    display: block;
+    cursor: zoom-in;
+  }
+  .abstract-trio-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+  .abstract-trio-item img:hover {
+    opacity: 0.9;
+  }
+  .abstract-trio-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+  .abstract-trio-footer p {
+    margin: 0;
+  }
+  .abstract-trio-footer .btn-outline {
+    border-color: var(--color-primary);
+  }
 
   @media (max-width: 960px) {
     .about-image { position: static; aspect-ratio: 16 / 9; }
-    .abstract-trio { grid-template-columns: 1fr 1fr; }
-    .abstract-trio-item:last-child { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .abstract-trio { grid-template-columns: 1fr; }
   }
 </style>
