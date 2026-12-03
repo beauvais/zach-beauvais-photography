@@ -121,15 +121,18 @@ and don't perform for the camera.
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Location &amp; availability</span>
-        <h2>Based in {site.location}</h2>
+        <span class="eyebrow">Location and availability</span>
+        <h2>Based in both Greater Lafayette, Indiana and Urbana-Champaign, Illinois</h2>
+        <p class="lead" style="margin-top: var(--space-4);">
+          I'm available in Indianapolis and Chicago, and open to travelling further afield.
+        </p>
       </div>
       <div class="grid-3" style="margin-top: var(--space-7);">
         <div class="card card-soft">
           <div class="card-body">
-            <h6>Lafayette &amp; Urbana-Champaign</h6>
+            <h6>Greater Lafayette and Urbana-Champaign</h6>
             <p class="muted" style="font-size: var(--text-sm); margin-top: var(--space-3);">
-              Sessions within 30 miles at standard pricing — ${pricing.essential.price} ({pricing.essential.hours} hr) or ${pricing.extended.price} ({pricing.extended.hours} hrs).
+              Standard pricing applies within 30 miles of either area — sessions starting at ${pricing.essential.price}.
             </p>
           </div>
         </div>
@@ -137,7 +140,7 @@ and don't perform for the camera.
           <div class="card-body">
             <h6>{pricing.travel.indianapolis.label}</h6>
             <p class="muted" style="font-size: var(--text-sm); margin-top: var(--space-3);">
-              All sessions available with an additional ${pricing.travel.indianapolis.fee} travel fee per session.
+              All sessions are available in {pricing.travel.indianapolis.label} for ${pricing.travel.indianapolis.fee} fixed travel cost.
             </p>
           </div>
         </div>
@@ -145,11 +148,14 @@ and don't perform for the camera.
           <div class="card-body">
             <h6>{pricing.travel.chicago.label}</h6>
             <p class="muted" style="font-size: var(--text-sm); margin-top: var(--space-3);">
-              All sessions available with an additional ${pricing.travel.chicago.fee} travel fee per session.
+              All sessions are available in {pricing.travel.chicago.label} for ${pricing.travel.chicago.fee} fixed travel cost.
             </p>
           </div>
         </div>
       </div>
+      <p class="muted" style="font-size: var(--text-sm); margin-top: var(--space-6);">
+        Further afield? <a href={route('contact/')} style="color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px;">Get in touch</a> and we'll work out the travel.
+      </p>
     </div>
   </section>
 

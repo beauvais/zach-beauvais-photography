@@ -75,29 +75,39 @@ A selection of landscape and abstract work that informs the portraits I make.
 
 ---
 
-## SECTION: LOCATION & AVAILABILITY
+## SECTION: LOCATION AND AVAILABILITY
 
-**Eyebrow:** `Location & availability`
-**H2:** `Based in Lafayette, IN · Urbana-Champaign, IL`
-
-**Card 1 — Lafayette & Urbana-Champaign:**
+**Eyebrow:** `Location and availability`
+**H2:** `Based in both Greater Lafayette, Indiana and Urbana-Champaign, Illinois`
+**Lead:**
 ```
-Sessions within 30 miles at standard pricing — $[essential price] ([hours] hr) or $[extended price] ([hours] hrs).
+I'm available in Indianapolis and Chicago, and open to travelling further afield.
 ```
 
-> **Note:** Prices and hours are pulled from `data.ts` — the actual rendered text is e.g. "Sessions within 30 miles at standard pricing — $350 (1 hr) or $750 (3 hrs)."
+**Card 1 — Greater Lafayette and Urbana-Champaign:**
+```
+Standard pricing applies within 30 miles of either area — sessions starting at $[essential price].
+```
+
+> **Note:** Prices are pulled from `data.ts` — the actual rendered text is e.g. "Standard pricing applies within 30 miles of either area — sessions starting at $350."
 
 **Card 2 — Indianapolis:**
 ```
-All sessions available with an additional travel fee per session.
+All sessions are available in Indianapolis for $[fee] fixed travel cost.
 ```
 
 **Card 3 — Chicago:**
 ```
-All sessions available with an additional travel fee per session.
+All sessions are available in Chicago for $[fee] fixed travel cost.
 ```
 
-> **Notes:** Prices are pulled from `data.ts` — don't hardcode them here. The card copy is minimal by design; the pricing detail lives on the sessions page.
+**Below the cards:**
+```
+Further afield? Get in touch and we'll work out the travel.
+```
+*(Link: `Get in touch` → `/contact/`)*
+
+> **Notes:** Prices and travel fees are pulled from `data.ts` — don't hardcode them here. The card copy is minimal by design; the pricing detail lives on the sessions page.
 
 ---
 
